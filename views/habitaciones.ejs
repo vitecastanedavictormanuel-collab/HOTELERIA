@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habitaciones - Hotel La Unión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <%- include('partials/nav') %>
+
+    <div class="admin-container">
+
+        <h1 class="admin-title">🛏 Habitaciones</h1>
+
+        <a href="/registrar-habitacion" class="btn-gold">+ Registrar Habitación</a>
+
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Número</th>
+                        <th>Tipo</th>
+                        <th>Precio</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% habitaciones.forEach(h => { %>
+                        <tr>
+                            <td><%= h.id_habitacion %></td>
+                            <td><%= h.numero %></td>
+                            <td><%= h.tipo %></td>
+                            <td>S/ <%= h.precio %></td>
+                            <td>
+                                <form action="/cambiar-estado-habitacion/<%= h.id_habitacion %>" method="POST" style="display:inline;">
+                                    <select name="estado" onchange="this.form.submit()">
+                                        <option value="Disponible" <%= h.estado === 'Disponible' ? 'selected' : '' %>>Disponible</option>
+                                        <option value="Ocupada" <%= h.estado === 'Ocupada' ? 'selected' : '' %>>Ocupada</option>
+                                        <option value="Mantenimiento" <%= h.estado === 'Mantenimiento' ? 'selected' : '' %>>Mantenimiento</option>
+                                    </select>
+                                </form>
+                            </td>
+                            <td>
+                                <a class="eliminar" href="/eliminar-habitacion/<%= h.id_habitacion %>"
+                                   onclick="return confirm('¿Deseas eliminar esta habitación?')">
+                                    Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+
+        <a href="/panel" class="volver-link">← Volver al panel</a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas - Hotel La Unión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <%- include('partials/nav') %>
+
+    <div class="admin-container">
+
+        <h1 class="admin-title">📅 Reservas</h1>
+
+        <a href="/registrar-reserva" class="btn-gold">+ Registrar Reserva</a>
+
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Habitación</th>
+                        <th>Entrada</th>
+                        <th>Salida</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% reservas.forEach(r => { %>
+                        <tr>
+                            <td><%= r.id_reserva %></td>
+                            <td><%= r.nombres %> <%= r.apellidos %></td>
+                            <td><%= r.numero %></td>
+                            <td><%= r.fecha_entrada instanceof Date ? r.fecha_entrada.toLocaleDateString('es-PE') : r.fecha_entrada %></td>
+                            <td><%= r.fecha_salida instanceof Date ? r.fecha_salida.toLocaleDateString('es-PE') : r.fecha_salida %></td>
+                            <td><%= r.estado %></td>
+                            <td>
+                                <a class="eliminar" href="/cancelar-reserva/<%= r.id_reserva %>"
+                                   onclick="return confirm('¿Deseas cancelar esta reserva?')">
+                                    Cancelar
+                                </a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+
+        <a href="/panel" class="volver-link">← Volver al panel</a>
+
+    </div>
+
+</body>
+</html>

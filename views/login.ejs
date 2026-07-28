@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión - Hotel La Unión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <div class="login-page">
+
+        <div class="login-card">
+
+            <img src="/images/logo.png" alt="Hotel La Unión" class="login-logo">
+
+            <h1>Hotel La Unión</h1>
+            <div class="subtitle">Panel de administración</div>
+
+            <% if (error) { %>
+                <div class="login-error"><%= error %></div>
+            <% } %>
+
+            <form action="/login" method="POST">
+
+                <label>Usuario</label>
+                <input type="text" name="usuario" placeholder="Tu usuario" required autofocus>
+
+                <label>Contraseña</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+
+                <button type="submit">Ingresar</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

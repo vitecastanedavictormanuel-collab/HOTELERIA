@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel - Hotel La Unión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <%- include('partials/nav') %>
+
+    <div class="admin-container">
+
+        <h1 class="admin-title">
+            Bienvenido<% if (usuario) { %>, <%= usuario.nombre %><% } %> 👋
+        </h1>
+
+        <div class="promo-section">
+
+            <h2 style="margin-bottom:16px; font-size:20px; color:#1a1a1a;">
+                📢 Publicaciones y promociones
+            </h2>
+
+            <div class="promo-scroll">
+
+                <div class="promo-card">
+                    <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800" alt="Piscina y Spa">
+                    <div class="overlay">
+                        <span class="tag">Servicio destacado</span>
+                        <h4>Piscina y Spa</h4>
+                        <p>Acceso libre para huéspedes hospedados 2 noches o más.</p>
+                    </div>
+                </div>
+
+                <div class="promo-card">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800" alt="Desayuno buffet">
+                    <div class="overlay">
+                        <span class="tag">Incluido</span>
+                        <h4>Desayuno Buffet</h4>
+                        <p>Todos los huéspedes reciben desayuno buffet incluido.</p>
+                    </div>
+                </div>
+
+                <div class="promo-card">
+                    <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=800" alt="Suite Premium">
+                    <div class="overlay">
+                        <span class="tag">Nuevo</span>
+                        <h4>Suite Premium</h4>
+                        <p>Nuestra habitación más exclusiva ya está disponible.</p>
+                    </div>
+                </div>
+
+                <div class="promo-card">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800" alt="Promoción de temporada">
+                    <div class="overlay">
+                        <span class="tag">Promoción</span>
+                        <h4>Temporada Alta -20%</h4>
+                        <p>Descuento especial en reservas de 3 noches o más.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <h2 style="margin-bottom:16px; font-size:20px; color:#1a1a1a;">
+            🗂 Módulos del sistema
+        </h2>
+
+        <div class="panel-cards">
+
+            <a href="/clientes" class="panel-card">
+                <span class="icon">👤</span>
+                <h3>Clientes</h3>
+                <p>Ver y registrar clientes</p>
+            </a>
+
+            <a href="/habitaciones" class="panel-card">
+                <span class="icon">🛏</span>
+                <h3>Habitaciones</h3>
+                <p>Ver y registrar habitaciones</p>
+            </a>
+
+            <a href="/reservas" class="panel-card">
+                <span class="icon">📅</span>
+                <h3>Reservas</h3>
+                <p>Ver y registrar reservas</p>
+            </a>
+
+            <a href="/pagos" class="panel-card">
+                <span class="icon">💵</span>
+                <h3>Pagos</h3>
+                <p>Ver y registrar pagos</p>
+            </a>
+
+            <a href="/empleados" class="panel-card">
+                <span class="icon">🧑‍💼</span>
+                <h3>Empleados</h3>
+                <p>Ver y registrar empleados</p>
+            </a>
+
+            <a href="/servicios" class="panel-card">
+                <span class="icon">🛎</span>
+                <h3>Servicios</h3>
+                <p>Ver y registrar servicios</p>
+            </a>
+
+            <a href="/detalle-servicio" class="panel-card">
+                <span class="icon">🧾</span>
+                <h3>Detalle de Servicios</h3>
+                <p>Servicios consumidos por reserva</p>
+            </a>
+
+            <% if (usuario && usuario.rol === 'admin') { %>
+                <a href="/usuarios" class="panel-card">
+                    <span class="icon">🔑</span>
+                    <h3>Usuarios</h3>
+                    <p>Gestionar usuarios del sistema</p>
+                </a>
+            <% } %>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

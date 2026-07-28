@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empleados - Hotel La Unión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <%- include('partials/nav') %>
+
+    <div class="admin-container">
+
+        <h1 class="admin-title">🧑‍💼 Empleados</h1>
+
+        <a href="/registrar-empleado" class="btn-gold">+ Registrar Empleado</a>
+
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Teléfono</th>
+                        <th>Documento</th>
+                        <th>Cargo</th>
+                        <th>Salario</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% empleados.forEach(emp => { %>
+                        <tr>
+                            <td><%= emp.id %></td>
+                            <td><%= emp.nombre %></td>
+                            <td><%= emp.email %></td>
+                            <td><%= emp.telefono %></td>
+                            <td><%= emp.documento %></td>
+                            <td><%= emp.cargo %></td>
+                            <td>S/ <%= emp.salario %></td>
+                            <td><%= emp.estado %></td>
+                            <td>
+                                <a class="eliminar" href="/eliminar-empleado/<%= emp.id %>"
+                                   onclick="return confirm('¿Deseas eliminar este empleado?')">
+                                    Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+
+        <a href="/panel" class="volver-link">← Volver al panel</a>
+
+    </div>
+
+</body>
+</html>

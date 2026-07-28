@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagos - Hotel La Unión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <%- include('partials/nav') %>
+
+    <div class="admin-container">
+
+        <h1 class="admin-title">💵 Pagos</h1>
+
+        <a href="/registrar-pago" class="btn-gold">+ Registrar Pago</a>
+
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Reserva</th>
+                        <th>Cliente</th>
+                        <th>Monto</th>
+                        <th>Método</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% pagos.forEach(pago => { %>
+                        <tr>
+                            <td><%= pago.id_pago %></td>
+                            <td><%= pago.id_reserva %></td>
+                            <td><%= pago.nombres %> <%= pago.apellidos %></td>
+                            <td>S/ <%= pago.monto %></td>
+                            <td><%= pago.metodo_pago %></td>
+                            <td><%= pago.fecha_pago instanceof Date ? pago.fecha_pago.toLocaleDateString('es-PE') : pago.fecha_pago %></td>
+                            <td>
+                                <a class="eliminar" href="/eliminar-pago/<%= pago.id_pago %>"
+                                   onclick="return confirm('¿Deseas eliminar este pago?')">
+                                    Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+
+        <a href="/panel" class="volver-link">← Volver al panel</a>
+
+    </div>
+
+</body>
+</html>

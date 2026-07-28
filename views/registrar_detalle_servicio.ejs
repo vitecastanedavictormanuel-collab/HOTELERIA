@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar Servicio a Reserva - Hotel La Unión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <%- include('partials/nav') %>
+
+    <div class="admin-container">
+
+        <h1 class="admin-title">Agregar Servicio a una Reserva</h1>
+
+        <form class="admin-form" action="/detalle-servicio" method="POST">
+
+            <label>Reserva</label>
+            <select name="id_reserva" required>
+                <option value="">Seleccionar reserva</option>
+                <% reservas.forEach(r => { %>
+                    <option value="<%= r.id_reserva %>">
+                        Reserva #<%= r.id_reserva %> - <%= r.nombres %> <%= r.apellidos %>
+                    </option>
+                <% }) %>
+            </select>
+
+            <label>Servicio</label>
+            <select name="id_servicio" required>
+                <option value="">Seleccionar servicio</option>
+                <% servicios.forEach(s => { %>
+                    <option value="<%= s.id_servicio %>">
+                        <%= s.nombre %> (S/ <%= s.precio %>)
+                    </option>
+                <% }) %>
+            </select>
+
+            <label>Cantidad</label>
+            <input type="number" name="cantidad" min="1" value="1" required>
+
+            <button type="submit">Registrar</button>
+
+        </form>
+
+        <a href="/detalle-servicio" class="volver-link">← Volver</a>
+
+    </div>
+
+</body>
+</html>

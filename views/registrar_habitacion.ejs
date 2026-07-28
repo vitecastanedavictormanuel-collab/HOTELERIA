@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Habitación - Hotel La Unión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <%- include('partials/nav') %>
+
+    <div class="admin-container">
+
+        <h1 class="admin-title">Registrar Habitación</h1>
+
+        <form class="admin-form" action="/habitaciones" method="POST">
+
+            <label>Número</label>
+            <input type="text" name="numero" required>
+
+            <label>Tipo</label>
+            <select name="tipo" required>
+                <option value="Simple">Simple</option>
+                <option value="Doble">Doble</option>
+                <option value="Matrimonial">Matrimonial</option>
+                <option value="Suite">Suite</option>
+            </select>
+
+            <label>Precio</label>
+            <input type="number" step="0.01" min="0" name="precio" required>
+
+            <label>Estado</label>
+            <select name="estado" required>
+                <option value="Disponible">Disponible</option>
+                <option value="Ocupada">Ocupada</option>
+                <option value="Mantenimiento">Mantenimiento</option>
+            </select>
+
+            <button type="submit">Registrar Habitación</button>
+
+        </form>
+
+        <a href="/habitaciones" class="volver-link">← Volver a habitaciones</a>
+
+    </div>
+
+</body>
+</html>

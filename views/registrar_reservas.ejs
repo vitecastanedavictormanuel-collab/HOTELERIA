@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Reserva - Hotel La Unión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <%- include('partials/nav') %>
+
+    <div class="admin-container">
+
+        <h1 class="admin-title">Registrar Reserva</h1>
+
+        <form class="admin-form" action="/reservas" method="POST">
+
+            <label>Cliente</label>
+            <select name="id_cliente" required>
+                <option value="">Seleccionar cliente</option>
+                <% clientes.forEach(cliente => { %>
+                    <option value="<%= cliente.id_cliente %>">
+                        <%= cliente.nombres %> <%= cliente.apellidos %> - DNI: <%= cliente.dni %>
+                    </option>
+                <% }) %>
+            </select>
+
+            <label>Habitación</label>
+            <select name="id_habitacion" required>
+                <option value="">Seleccionar habitación</option>
+                <% habitaciones.forEach(habitacion => { %>
+                    <option value="<%= habitacion.id_habitacion %>">
+                        Habitación <%= habitacion.numero %> - <%= habitacion.tipo %> - S/ <%= habitacion.precio %>
+                    </option>
+                <% }) %>
+            </select>
+
+            <label>Fecha de entrada</label>
+            <input type="date" name="fecha_entrada" required>
+
+            <label>Fecha de salida</label>
+            <input type="date" name="fecha_salida" required>
+
+            <label>Estado</label>
+            <select name="estado" required>
+                <option value="Reservada">Reservada</option>
+                <option value="Confirmada">Confirmada</option>
+                <option value="Activa">Activa</option>
+            </select>
+
+            <button type="submit">Registrar Reserva</button>
+
+        </form>
+
+        <a href="/reservas" class="volver-link">← Volver a reservas</a>
+
+    </div>
+
+</body>
+</html>

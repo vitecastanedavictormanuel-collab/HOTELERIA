@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios del Sistema - Hotel La Unión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <%- include('partials/nav') %>
+
+    <div class="admin-container">
+
+        <h1 class="admin-title">🔑 Usuarios del Sistema</h1>
+
+        <a href="/registrar-usuario" class="btn-gold">+ Registrar Usuario</a>
+
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Usuario</th>
+                        <th>Rol</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% usuarios.forEach(u => { %>
+                        <tr>
+                            <td><%= u.id_usuario %></td>
+                            <td><%= u.nombre %></td>
+                            <td><%= u.usuario %></td>
+                            <td><%= u.rol %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+
+        <a href="/panel" class="volver-link">← Volver al panel</a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Usuario - Hotel La Unión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <%- include('partials/nav') %>
+
+    <div class="admin-container">
+
+        <h1 class="admin-title">Registrar Usuario del Sistema</h1>
+
+        <% if (error) { %>
+            <div class="login-error" style="max-width:520px;"><%= error %></div>
+        <% } %>
+
+        <form class="admin-form" action="/registrar-usuario" method="POST">
+
+            <label>Nombre</label>
+            <input type="text" name="nombre" required>
+
+            <label>Usuario</label>
+            <input type="text" name="usuario" required>
+
+            <label>Contraseña</label>
+            <input type="password" name="password" required>
+
+            <label>Rol</label>
+            <select name="rol" required>
+                <option value="recepcionista">Recepcionista</option>
+                <option value="admin">Administrador</option>
+            </select>
+
+            <button type="submit">Registrar Usuario</button>
+
+        </form>
+
+        <a href="/usuarios" class="volver-link">← Volver a usuarios</a>
+
+    </div>
+
+</body>
+</html>

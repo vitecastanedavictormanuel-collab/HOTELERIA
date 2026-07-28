@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Cliente - Hotel La Unión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <%- include('partials/nav') %>
+
+    <div class="admin-container">
+
+        <h1 class="admin-title">Registrar Cliente</h1>
+
+        <form class="admin-form" action="/clientes" method="POST">
+
+            <label>Nombres</label>
+            <input type="text" name="nombres" required>
+
+            <label>Apellidos</label>
+            <input type="text" name="apellidos" required>
+
+            <label>DNI</label>
+            <input type="text" name="dni" maxlength="8" required>
+
+            <label>Teléfono</label>
+            <input type="text" name="telefono">
+
+            <label>Correo</label>
+            <input type="email" name="correo">
+
+            <button type="submit">Registrar Cliente</button>
+
+        </form>
+
+        <a href="/clientes" class="volver-link">← Volver a clientes</a>
+
+    </div>
+
+</body>
+</html>

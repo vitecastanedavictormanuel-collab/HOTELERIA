@@ -1,0 +1,29 @@
+<nav class="admin-nav">
+
+    <div class="brand">
+        <img src="/images/logo.png" alt="Hotel La Unión">
+        <span>Hotel La Unión</span>
+    </div>
+
+    <div class="links">
+        <a href="/panel">Panel</a>
+        <a href="/clientes">Clientes</a>
+        <a href="/habitaciones">Habitaciones</a>
+        <a href="/reservas">Reservas</a>
+        <a href="/pagos">Pagos</a>
+        <a href="/empleados">Empleados</a>
+        <a href="/servicios">Servicios</a>
+        <a href="/detalle-servicio">Detalle Servicios</a>
+        <% if (usuario && usuario.rol === 'admin') { %>
+            <a href="/usuarios">Usuarios</a>
+        <% } %>
+    </div>
+
+    <% if (usuario) { %>
+        <div class="user-box">
+            <span>👤 <%= usuario.nombre %></span>
+            <a href="/logout">Cerrar sesión</a>
+        </div>
+    <% } %>
+
+</nav>

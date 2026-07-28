@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Empleado - Hotel La Unión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <%- include('partials/nav') %>
+
+    <div class="admin-container">
+
+        <h1 class="admin-title">Registrar Empleado</h1>
+
+        <form class="admin-form" action="/empleados" method="POST">
+
+            <label>Nombre</label>
+            <input type="text" name="nombre" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Teléfono</label>
+            <input type="text" name="telefono">
+
+            <label>Documento</label>
+            <input type="text" name="documento" required>
+
+            <label>Cargo</label>
+            <input type="text" name="cargo" required>
+
+            <label>Salario</label>
+            <input type="number" step="0.01" name="salario">
+
+            <label>Fecha de contratación</label>
+            <input type="date" name="fecha_contratacion">
+
+            <label>Dirección</label>
+            <input type="text" name="direccion">
+
+            <label>Estado</label>
+            <select name="estado">
+                <option value="activo">Activo</option>
+                <option value="inactivo">Inactivo</option>
+            </select>
+
+            <button type="submit">Registrar Empleado</button>
+
+        </form>
+
+        <a href="/empleados" class="volver-link">← Volver a empleados</a>
+
+    </div>
+
+</body>
+</html>

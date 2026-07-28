@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Pago - Hotel La Unión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <%- include('partials/nav') %>
+
+    <div class="admin-container">
+
+        <h1 class="admin-title">Registrar Pago</h1>
+
+        <form class="admin-form" action="/pagos" method="POST">
+
+            <label>Reserva</label>
+            <select name="id_reserva" required>
+                <option value="">Seleccionar reserva</option>
+                <% reservas.forEach(reserva => { %>
+                    <option value="<%= reserva.id_reserva %>">
+                        Reserva #<%= reserva.id_reserva %> - <%= reserva.nombres %> <%= reserva.apellidos %>
+                    </option>
+                <% }) %>
+            </select>
+
+            <label>Monto</label>
+            <input type="number" name="monto" step="0.01" min="0" required>
+
+            <label>Método de pago</label>
+            <select name="metodo_pago" required>
+                <option value="Efectivo">Efectivo</option>
+                <option value="Tarjeta">Tarjeta</option>
+                <option value="Yape">Yape</option>
+                <option value="Plin">Plin</option>
+            </select>
+
+            <label>Fecha de pago</label>
+            <input type="date" name="fecha_pago" required>
+
+            <button type="submit">Registrar Pago</button>
+
+        </form>
+
+        <a href="/pagos" class="volver-link">← Volver a pagos</a>
+
+    </div>
+
+</body>
+</html>
